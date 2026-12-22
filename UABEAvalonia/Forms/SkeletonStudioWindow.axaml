@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:UABEAvalonia" x:Class="UABEAvalonia.SkeletonStudioWindow"
+        Title="Esqueleto interactivo" Width="900" Height="660" MinWidth="600" MinHeight="480"
+        WindowStartupLocation="CenterOwner" RequestedThemeVariant="Dark" Background="#0B111D" Foreground="#E5EFFA">
+  <Grid Margin="16" RowDefinitions="Auto,*,Auto">
+    <StackPanel Spacing="6" Margin="0,0,0,10">
+      <TextBlock Text="Esqueleto interactivo" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Name="skeletonInfo" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Border Grid.Row="1" ClipToBounds="True" CornerRadius="6">
+      <local:StudioViewport Name="skeletonView" ClipToBounds="True"/>
+    </Border>
+    <StackPanel Grid.Row="2" Spacing="8" Margin="0,12,0,0">
+      <TextBlock Name="jointLabel" Text="Pulsa un punto para seleccionar el hueso." TextWrapping="Wrap"/>
+      <WrapPanel>
+        <Button Name="currentBtn" Content="Actual" Margin="0,0,8,0"/>
+        <Button Name="proposedBtn" Content="Propuesto" Margin="0,0,8,0"/>
+        <Button Name="centerBtn" Content="Centrar" Margin="0,0,8,0"/>
+        <Button Name="selectBtn" Content="Seleccionar hueso" IsEnabled="False" Margin="0,0,8,0"/>
+        <Button Name="cancelBtn" Content="Cerrar"/>
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</Window>

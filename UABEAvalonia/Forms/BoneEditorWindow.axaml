@@ -1,0 +1,176 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:UABEAvalonia"
+        x:Class="UABEAvalonia.BoneEditorWindow"
+        Title="Unity Rig Studio · Editor de esqueletos"
+        Width="1440" Height="870" MinWidth="1080" MinHeight="690"
+        Background="#0B111D" Foreground="#E5EFFA" RequestedThemeVariant="Dark"
+        Icon="/Assets/uabeavalonia16.ico" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="#9DB0C6"/><Setter Property="FontSize" Value="12"/></Style>
+    <Style Selector="TextBlock.section"><Setter Property="Foreground" Value="#B5C8DC"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="12"/></Style>
+    <Style Selector="Button"><Setter Property="Background" Value="#1C293B"/><Setter Property="Foreground" Value="#E8F2FF"/><Setter Property="BorderBrush" Value="#30435A"/><Setter Property="Padding" Value="12,8"/></Style>
+    <Style Selector="Button.primary"><Setter Property="Background" Value="#176EB5"/><Setter Property="BorderBrush" Value="#3BA7FF"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="Button.secondary"><Setter Property="Background" Value="#142235"/><Setter Property="BorderBrush" Value="#30435A"/></Style>
+    <Style Selector="TextBox"><Setter Property="Background" Value="#0F192B"/><Setter Property="BorderBrush" Value="#32435A"/><Setter Property="Foreground" Value="#E5EFFA"/></Style>
+    <Style Selector="ListBox"><Setter Property="Background" Value="#111C2B"/><Setter Property="BorderBrush" Value="#263749"/></Style>
+    <Style Selector="ListBoxItem"><Setter Property="Padding" Value="8,5"/></Style>
+    <Style Selector="ComboBox"><Setter Property="Background" Value="#182638"/><Setter Property="Foreground" Value="#E5EFFA"/></Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Grid.Row="0" Background="#111B2A" BorderBrush="#26364A" BorderThickness="0,0,0,1" Padding="18,13">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Background="#173E60" BorderBrush="#28638B" BorderThickness="1" CornerRadius="10" Width="42" Height="42">
+            <TextBlock Text="UR" FontSize="18" FontWeight="Bold" Foreground="#69C6FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="3">
+            <TextBlock Text="UNITY RIG STUDIO" FontSize="19" FontWeight="Bold" Foreground="#E8F4FF"/>
+            <TextBlock Classes="muted" Text="Editor de esqueletos · Unity y UMA"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Name="undoButton" Content="Deshacer"/>
+          <Button Name="redoButton" Content="Rehacer"/>
+          <Button Name="closeButton" Content="Volver a recursos" Classes="secondary"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="260,*,450" Margin="12">
+
+      <Border Grid.Column="0" Margin="0,0,12,0" Background="#131E2D" BorderBrush="#293B50" BorderThickness="1" CornerRadius="10" Padding="12">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+          <TextBlock Classes="section" Text="EXPLORADOR" Margin="0,0,0,10"/>
+          <TextBlock Grid.Row="1" Name="scanStatus" Text="Detectando esqueletos…" Classes="muted" TextWrapping="Wrap" Margin="0,0,0,14"/>
+          <ComboBox Grid.Row="2" Name="modelBox" HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+          <TextBox Grid.Row="3" Name="searchBox" Watermark="Buscar hueso…" Margin="0,0,0,10"/>
+          <ListBox Grid.Row="4" Name="boneList" SelectionMode="Multiple">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="3">
+                  <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding ModelGroup}" FontSize="10" Foreground="#90A6BA" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Button Grid.Row="5" Name="rescanButton" Content="Volver a detectar" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,12,0,0"/>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1" Margin="0,0,12,0" Background="#0E1726" BorderBrush="#293B50" BorderThickness="1" CornerRadius="10" Padding="12">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="section" Text="VISOR 3D"/>
+              <TextBlock Name="viewportStatus" Classes="muted" Text="Sin modelo seleccionado" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Button Grid.Column="1" Name="skeletonButton" Content="Ampliar visor" VerticalAlignment="Top" Margin="4,0,0,0"/>
+          </Grid>
+          <Border Grid.Row="1" CornerRadius="8" ClipToBounds="True" Background="#081321" BorderBrush="#233B51" BorderThickness="1">
+            <Grid>
+              <local:StudioViewport Name="rigViewport" ClipToBounds="True"/>
+              <TextBlock Name="viewportEmpty" Text="Selecciona un modelo para ver el esqueleto." TextWrapping="Wrap" TextAlignment="Center" Foreground="#A0B6CC" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16" IsHitTestVisible="False"/>
+            </Grid>
+          </Border>
+          <StackPanel Grid.Row="2" Spacing="8" Margin="0,12,0,0">
+            <WrapPanel Orientation="Horizontal">
+              <Button Name="showActualBtn" Content="Actual" Classes="secondary" Margin="0,0,6,6"/>
+              <Button Name="showPreviewBtn" Content="Propuesto" Classes="secondary" Margin="0,0,6,6"/>
+              <Button Name="resetViewBtn" Content="Centrar" Classes="secondary" Margin="0,0,6,6"/>
+            </WrapPanel>
+            <TextBlock Classes="muted" Text="Arrastra para girar · rueda para ampliar · pulsa una articulación para seleccionarla. Vista esquemática del esqueleto." TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="2" Background="#131E2D" BorderBrush="#293B50" BorderThickness="1" CornerRadius="10" Padding="12">
+        <Grid RowDefinitions="*,Auto">
+          <ScrollViewer>
+            <StackPanel Spacing="11" Margin="0,0,6,0">
+              <TextBlock Classes="section" Text="INSPECTOR"/>
+              <TextBlock Name="selectedName" Text="Selecciona un hueso" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <TextBlock Name="selectedId" Classes="muted" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Name="groupLabel" Classes="muted" TextWrapping="Wrap"/>
+              <Border Background="#0F192B" BorderBrush="#2C3A50" BorderThickness="1" CornerRadius="8" Padding="12">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="Instrucción" FontSize="15" FontWeight="SemiBold"/>
+                  <TextBox Name="instructionBox" Watermark="Ej.: gira alrededor del eje Z 15 grados" AcceptsReturn="False" TextWrapping="Wrap" MaxLength="300" MinHeight="45"/>
+                  <WrapPanel>
+                    <Button Name="previewButton" Content="Previsualizar" Classes="primary" Margin="0,0,6,6"/>
+                    <Button Name="restoreButton" Content="Restaurar original" Margin="0,0,6,6"/>
+                    <Button Name="discardButton" Content="Descartar" Margin="0,0,0,6"/>
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Background="#0F192B" BorderBrush="#2C3A50" BorderThickness="1" CornerRadius="8" Padding="12">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="Padre del hueso · UMA" FontSize="15" FontWeight="SemiBold"/>
+                  <TextBlock Classes="muted" Text="Elegir un padre válido por modelo. Se incluye en las modificaciones posteriores de ese modelo." TextWrapping="Wrap"/>
+                  <ComboBox Name="parentChoiceBox" HorizontalAlignment="Stretch"/>
+                  <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                    <TextBlock Classes="muted" Text="Original"/>
+                    <TextBlock Grid.Column="1" Classes="muted" Text="Actual"/>
+                    <TextBlock Grid.Column="2" Classes="muted" Text="Propuesto"/>
+                    <TextBlock Grid.Row="1" Name="originalParent" Text="—" FontSize="13" Margin="0,5,2,0"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Name="currentParent" Text="—" FontSize="13" Margin="0,5,2,0"/>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Name="proposedParent" Text="—" FontSize="13" Foreground="#56E0A8" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                  </Grid>
+                  <TextBlock Name="parentStatus" Classes="muted" TextWrapping="Wrap" Text="Disponible en modelos UMA compatibles."/>
+                </StackPanel>
+              </Border>
+
+              <Border Background="#0F192B" BorderBrush="#2C3A50" BorderThickness="1" CornerRadius="8" Padding="12">
+                <Grid ColumnDefinitions="74,*,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                  <TextBlock Grid.ColumnSpan="4" Text="Comparación de transformaciones" FontWeight="SemiBold" Margin="0,0,0,12" TextWrapping="Wrap"/>
+                  <TextBlock Grid.Row="1" Classes="muted" Text="Campo"/>
+                  <TextBlock Grid.Row="1" Grid.Column="1" Classes="muted" Text="Original"/>
+                  <TextBlock Grid.Row="1" Grid.Column="2" Classes="muted" Text="Actual"/>
+                  <TextBlock Grid.Row="1" Grid.Column="3" Classes="muted" Text="Propuesto"/>
+                  <TextBlock Grid.Row="2" Text="Posición" Margin="0,9" FontSize="12"/>
+                  <TextBlock Grid.Row="2" Grid.Column="1" Name="originalPosition" Margin="0,9,5,9" Text="—" TextWrapping="Wrap" FontSize="11"/>
+                  <TextBlock Grid.Row="2" Grid.Column="2" Name="currentPosition" Margin="0,9,5,9" Text="—" TextWrapping="Wrap" FontSize="11"/>
+                  <TextBlock Grid.Row="2" Grid.Column="3" Name="proposedPosition" Margin="0,9,0,9" Text="—" TextWrapping="Wrap" FontSize="11" Foreground="#56E0A8"/>
+                  <TextBlock Grid.Row="3" Text="Rotación" Margin="0,9" FontSize="12"/>
+                  <TextBlock Grid.Row="3" Grid.Column="1" Name="originalRotation" Margin="0,9,5,9" Text="—" TextWrapping="Wrap" FontSize="11"/>
+                  <TextBlock Grid.Row="3" Grid.Column="2" Name="currentRotation" Margin="0,9,5,9" Text="—" TextWrapping="Wrap" FontSize="11"/>
+                  <TextBlock Grid.Row="3" Grid.Column="3" Name="proposedRotation" Margin="0,9,0,9" Text="—" TextWrapping="Wrap" FontSize="11" Foreground="#56E0A8"/>
+                  <TextBlock Grid.Row="4" Text="Escala" Margin="0,9" FontSize="12"/>
+                  <TextBlock Grid.Row="4" Grid.Column="1" Name="originalScale" Margin="0,9,5,9" Text="—" TextWrapping="Wrap" FontSize="11"/>
+                  <TextBlock Grid.Row="4" Grid.Column="2" Name="currentScale" Margin="0,9,5,9" Text="—" TextWrapping="Wrap" FontSize="11"/>
+                  <TextBlock Grid.Row="4" Grid.Column="3" Name="proposedScale" Margin="0,9,0,9" Text="—" TextWrapping="Wrap" FontSize="11" Foreground="#56E0A8"/>
+                </Grid>
+              </Border>
+
+              <Expander Header="Ejes locales · comparación" IsExpanded="False" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="6">
+                  <Viewbox Stretch="Uniform" MaxHeight="165" HorizontalAlignment="Center">
+                    <Canvas Name="poseCanvas" Width="480" Height="165" ClipToBounds="True"/>
+                  </Viewbox>
+                  <TextBlock Classes="muted" Text="X: rojo · Y: verde · Z: azul" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Expander>
+              <TextBox Name="batchPreview" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="150" IsVisible="False"/>
+            </StackPanel>
+          </ScrollViewer>
+          <Border Grid.Row="1" Background="#172537" BorderBrush="#30465E" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,10,0,0">
+            <StackPanel Spacing="9">
+              <TextBlock Name="editStatus" Text="La vista previa no altera el recurso." TextWrapping="Wrap" FontSize="12" Foreground="#B8CCE0"/>
+              <Button Name="applyButton" Content="Aplicar al recurso" Classes="primary" IsEnabled="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Background="#111B2A" BorderBrush="#26364A" BorderThickness="0,1,0,0" Padding="16,9">
+      <Grid ColumnDefinitions="Auto,*">
+        <TextBlock Text="●" Foreground="#42D5A0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <TextBlock Grid.Column="1" Name="saveHint" Classes="muted" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

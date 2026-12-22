@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../UABEAvalonia/Logic/BoneEditor/BonePose.cs" Link="BonePose.cs" />
+    <Compile Include="../../UABEAvalonia/Logic/Studio/MeshExport.cs" Link="MeshExport.cs" />
+    <Compile Include="../../UABEAvalonia/Logic/BoneEditor/UmaBoneSchema.cs" Link="UmaBoneSchema.cs" />
+    <Reference Include="AssetsTools.NET">
+      <HintPath>../../Libs/AssetsTools.NET.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

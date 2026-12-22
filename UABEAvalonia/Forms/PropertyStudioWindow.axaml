@@ -1,0 +1,52 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="UABEAvalonia.PropertyStudioWindow" Title="Editor de recursos Unity"
+        Width="1050" Height="680" MinWidth="790" MinHeight="530" WindowStartupLocation="CenterOwner">
+  <Grid Margin="16" RowDefinitions="Auto,*,Auto">
+    <StackPanel Spacing="5" Margin="0,0,0,12">
+      <TextBlock Name="studioTitle" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Name="studioHint" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Grid Grid.Row="1" ColumnDefinitions="270,250,*">
+      <Grid RowDefinitions="Auto,*" Margin="0,0,10,0">
+        <TextBlock Name="resourceLabel" Text="Recursos" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <ListBox Grid.Row="1" Name="resources"/>
+      </Grid>
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="0,0,10,0">
+        <TextBlock Name="trackLabel" Text="Propiedades" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <ListBox Grid.Row="1" Name="tracks">
+          <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+      <ScrollViewer Grid.Column="2">
+        <StackPanel Spacing="9" Margin="4,0,8,0">
+          <TextBlock Name="propertyName" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <ComboBox Name="keys" IsVisible="False" HorizontalAlignment="Stretch" MaxHeight="45"/>
+          <TextBlock Name="oldValues" TextWrapping="Wrap"/>
+          <TextBlock Name="draftValues" TextWrapping="Wrap"/>
+          <StackPanel Name="fieldInputs" Spacing="5"/>
+          <Button Name="stageBtn" Content="Previsualizar valores" IsEnabled="False"/>
+          <Border Name="colorBox" Height="45" CornerRadius="4" IsVisible="False"/>
+          <StackPanel Name="curveBox" IsVisible="False" Spacing="6">
+            <TextBlock Text="Curva aproximada: original en gris, propuesta en azul (primera componente)." TextWrapping="Wrap"/>
+            <Viewbox MaxHeight="155" Stretch="Uniform">
+              <Canvas Width="350" Height="150" Name="curveCanvas" ClipToBounds="True"/>
+            </Viewbox>
+            <Slider Name="timeSlider" Minimum="0" Maximum="1" Value="0"/>
+            <TextBlock Name="timeReadout" TextWrapping="Wrap"/>
+            <Button Name="playBtn" Content="Reproducir curva"/>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <StackPanel Grid.Row="2" Spacing="8" Margin="0,12,0,0">
+      <TextBlock Name="propertyStatus" TextWrapping="Wrap"/>
+      <WrapPanel>
+        <Button Name="applyDraft" Content="Aplicar propuesta" IsEnabled="False" Margin="0,0,8,0"/>
+        <Button Name="resetDraft" Content="Descartar propuesta" Margin="0,0,8,0"/>
+        <Button Name="undoBtn" Content="Deshacer" Margin="0,0,8,0"/>
+        <Button Name="redoBtn" Content="Rehacer" Margin="0,0,8,0"/>
+        <Button Name="exitBtn" Content="Cerrar"/>
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</Window>

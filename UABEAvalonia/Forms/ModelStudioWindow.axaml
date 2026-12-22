@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:UABEAvalonia" x:Class="UABEAvalonia.ModelStudioWindow"
+        Title="Visor de modelos Unity" Width="1060" Height="650" MinWidth="730" MinHeight="450"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="16" RowDefinitions="Auto,*,Auto" ColumnDefinitions="280,*">
+    <StackPanel Grid.ColumnSpan="2" Spacing="5" Margin="0,0,0,14">
+      <TextBlock Text="Visor de modelos" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Text="Mallas estáticas compatibles · arrastra para girar y usa la rueda para ampliar." TextWrapping="Wrap"/>
+    </StackPanel>
+    <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="0,0,12,0">
+      <TextBox Name="meshSearch" Watermark="Filtrar mallas..." Margin="0,0,0,8"/>
+      <ListBox Grid.Row="1" Name="meshList"/>
+    </Grid>
+    <Border Grid.Row="1" Grid.Column="1" CornerRadius="6" ClipToBounds="True">
+      <local:StudioViewport Name="meshView" ClipToBounds="True"/>
+    </Border>
+    <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Spacing="8" Margin="0,12,0,0">
+      <TextBlock Name="meshStatus" TextWrapping="Wrap"/>
+      <WrapPanel>
+        <Button Name="resetView" Content="Centrar vista" Margin="0,0,8,0"/>
+        <Button Name="exportObj" Content="Exportar OBJ" IsEnabled="False" Margin="0,0,8,0"/>
+        <Button Name="exportGltf" Content="Exportar glTF" IsEnabled="False" Margin="0,0,8,0"/>
+        <Button Name="closeStudio" Content="Cerrar"/>
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</Window>
